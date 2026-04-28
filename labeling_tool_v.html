@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <title>Labeling Tool</title>
+    <link rel="stylesheet" href="labeling_tool_v2.css">
+</head>
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <div id="canvas-container">
+        <canvas id="canvas"></canvas>
+    </div>
+    <div id="sidebar">
+        <h2>Labeling Tool</h2>
+                <!-- Klasör Yükleme Butonu -->
+        <button id="upload-button" class="button">
+            <i class="fas fa-upload icon-space"></i> Upload Folder
+        </button>
+        <!-- Klasör Yükleme Input -->
+        <input type="file" id="upload" webkitdirectory directory style="display: none;">
+
+
+        
+        <button id="download-all" class="button">
+            <i class="fas fa-download icon-space"></i> Download Labels and Images
+        </button>
+        <button id="draw-button" class="button">
+            <i class="fas fa-pencil icon-space"></i> Draw
+        </button>
+        <button id="edit-button" class="button">
+            <i class="fa-solid fa-pen-to-square icon-space"></i>Edit
+        </button>
+        
+        <!-- 
+        <div class="button-container">
+            <button id="zoom-in" class="button">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </button>
+            <button id="zoom-out" class="button">
+            <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </button>
+            <button id="reset-zoom" class="button">
+            <i class="fas fa-reset"></i>Reset
+            </button>
+        </div>
+        -->
+        <h3>Files</h3>
+        <div id="file-count" style="font-size: 14px; margin-bottom: 10px; font-weight: bold;">Total Images: 0</div>
+        <div class="section">
+            
+            <ul id="files-list"></ul>
+        </div>
+        <h3>Labels</h3>
+        <div class="custom-checkbox-container">
+            <label class="custom-checkbox">
+                <input type="checkbox" id="use-last-label">
+                <span class="checkmark"></span>
+            </label>
+            <span class="checkbox-label">Use Last Label</span>
+        </div>         
+        <div class="section">
+            <ul id="labels-list"></ul>
+        </div>
+        <h3>Objects</h3>
+        <div class="section">
+            <ul id="objects-list"></ul>
+        </div>
+    </div>
+    
+    <div id="popup" class="popup">
+        <label for="label">Label Name</label>
+        <input type="text" id="label" placeholder="Enter label name">
+        <button id="save">Save</button>
+        <div id="label-list-container">
+            <h4>Existing Labels</h4>
+            <ul id="popup-label-list"></ul>
+        </div>
+    </div>
+
+   <script src="labeling_tool_v2.js"></script>
+</body>
+</html>

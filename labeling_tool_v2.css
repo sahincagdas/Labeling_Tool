@@ -1,0 +1,301 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100vh;
+    background-color: #f4f4f4;
+    color: #34455d;
+}
+
+/* Canvas konteyner */
+#canvas-container {
+    flex: 6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    overflow: auto;
+}
+
+canvas {
+    max-width: 100%;
+    max-height: 100%;
+    cursor: crosshair;
+    overflow: auto;
+}
+
+/* Sağ kısım: Sidebar */
+#sidebar {
+    flex: 1;
+    background-color: #fafcff;
+    color: #34455d;
+    padding: 10px;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    max-height: 100vh; 
+    overflow-y: scroll; 
+}
+
+/* Başlık */
+#sidebar h2 {
+    margin: 10px;
+    text-align: center;
+    font-size: 1.5em;
+    color: #34455d;    
+}
+#sidebar h3 {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    color: #34455d;
+    
+}
+
+/* Butonlar */
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #34455d;
+    color: white;
+    padding: 5px;
+    margin: 3px 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+.icon-space {
+    margin-right: 5px;
+}
+
+.button-container {
+    display: flex; /* Butonları yan yana hizalar */
+    gap: 5px; /* Butonlar arasına boşluk ekler */
+}
+.button:hover {
+    background-color: #00132e;
+}
+.button:disabled {
+    background-color: #999999;
+    cursor: not-allowed;
+}
+
+/* Aktif Buton */
+.button.active {
+    background-color: #00132e;
+    font-weight: bold;
+}
+
+/* Listeler */
+.section {
+    background-color: #f9f9f9;
+    border: 2px solid #a8a8a8;  
+    border-radius: 5px;
+    overflow-y: auto; /* İçerik taşarsa kaydırma çubuğu göster */
+    max-height: 150px; /* Liste yüksekliği */
+    min-height: 150px;
+    margin-bottom: 10px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 2px;
+    margin: 0;
+}
+
+ul li {
+    padding: 2px 10px;
+    margin: 4px 0;
+    background-color: #fff;
+    transition: background-color 0.3s;
+    cursor: pointer;
+    font-size: small;
+}
+
+ul li:hover {
+    background-color: #bababa;
+    border-radius: 5px;
+}
+
+/* File List için Aktif Dosya */
+#files-list .active-file {
+    background-color: #34455d;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Label List için Etiket */
+#labels-list li {
+    cursor: pointer;
+    padding: 2px 10px;
+    margin: 4px 0;
+    
+    background-color: #fff;
+    transition: background-color 0.3s;
+}
+
+#labels-list li:hover {
+    background-color: #bababa;
+}
+
+/* Objects List için Seçili Öğe */
+.object-item.selected {
+    background-color: #d3d3d3;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    background-color: #fff;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000; 
+    border-radius: 5px;
+    width: 200px;
+    height: 300px;
+}
+
+.popup label {
+    font-weight: bold;
+    padding: 5px;
+    color: #333;
+}
+.popup h4 {
+    margin: 10px 0;
+    color: #333;
+}
+
+.popup input {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.popup button {
+    background-color: #34455d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.popup button:hover {
+    background-color: #00132e;
+}
+
+/* Popup İçindeki Label Listesi */
+#popup-label-list {
+    list-style-type: none;
+    padding: 5px;
+    overflow-y: auto;
+    max-height: 150px;
+    margin-top: 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    min-height: 150px;
+}
+
+#popup-label-list li {
+    padding: 5px;
+    margin: 4px 0;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#popup-label-list li:hover {
+    background-color: #f0f0f0;
+}
+
+.selected {
+    background-color: #d3d3d3;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Custom Checkbox Container */
+.custom-checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Kutucuk ve yazı arasındaki boşluk */
+    margin-bottom: 5px 0;
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Varsayılan Checkbox'u Gizle */
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Özel Checkmark Kutusu */
+.checkmark {
+    display: inline-block;
+    height: 14px;
+    width: 14px;
+    background-color: #eee;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Checkbox İşaretli Olduğunda Stil */
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: #34455d; /* Mavi arka plan */
+    border-color: #00132e; /* Mavi kenarlık */
+}
+
+/* Checkmark İşareti (✓) */
+.checkmark::after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Checkbox İşaretli Olduğunda İşareti Göster */
+.custom-checkbox input:checked ~ .checkmark::after {
+    display: block;
+}
+
+/* Yazı Stili */
+.checkbox-label {
+    font-size: 14px;
+    cursor: default; /* Yazıya tıklandığında imleç değişmesin */
+    font-weight: bold;
+    margin-bottom: 3px;
+}
